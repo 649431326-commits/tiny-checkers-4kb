@@ -1,3 +1,4 @@
+# bitboard negamax checkers v2
 import json,os
 from urllib import request as R
 DR=((1,-1),(1,1),(-1,-1),(-1,1))
