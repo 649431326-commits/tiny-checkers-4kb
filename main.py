@@ -88,7 +88,7 @@ def CH(pos,legal):
  for z in legal:
   p=[(ord(z[i+1])-49)*4+(ord(z[i])-97)//2 for i in range(0,len(z),2)];nb,nw,nk,cv,cc=AP(b,w,k,s,p);roots.append((z,nb,nw,nk,cv,cc))
  if len(roots)==1:return roots[0][0]
- pc=(b|w).bit_count();LM[0]=15000 if pc<=8 else 10500 if pc<=12 else 7000 if pc<=18 else 5500;ND[0]=0;order=sorted(roots,key=lambda z:-z[4]);best=order[0][0];d=4
+ pc=(b|w).bit_count();LM[0]=15000 if pc<=8 else 13000 if pc<=12 else 9000 if pc<=18 else 7500;ND[0]=0;order=sorted(roots,key=lambda z:-z[4]);best=order[0][0];d=4
  while d<=40:
   a=-1e9;sc=[]
   try:
@@ -97,7 +97,7 @@ def CH(pos,legal):
     if v>a:a=v
   except StopIteration:break
   sc.sort(key=lambda z:-z[0]);best=sc[0][1][0];order=[t for v,t in sc]
-  if ND[0]>LM[0]*0.7:break
+  if ND[0]>LM[0]*0.85:break
   d+=2
  return best
 U=os.getenv("MAKEFUN_ENV_URL")
